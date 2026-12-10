@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UI/UX & Systems | Yenna</title>
+    <title>UI/UX & Systems</title>
     <!-- Cargamos Inter para emular a la perfección la Helvetica de image_3544e0.png -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -174,7 +174,7 @@
             border-color: var(--text-light);
         }
 
-        /* --- NUEVO: VISOR INTERACTIVO DE ETAPAS UX (FIGMA) --- */
+        /* --- VISOR INTERACTIVO DE ETAPAS UX (FIGMA) --- */
         .ux-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -225,7 +225,8 @@
 
         .figma-frame-wrapper {
             width: 100%;
-            height: 500px;
+            aspect-ratio: 16 / 9;
+            min-height: 420px;
             border: 3px solid var(--bg-color);
             background-color: var(--bg-color);
             margin-bottom: 20px;
@@ -265,7 +266,10 @@
             .top-bar { padding: 15px 20px; }
             h1 { font-size: 2.3rem; }
             .project-section { padding: 22px; }
-            .figma-frame-wrapper { height: 380px; }
+            .figma-frame-wrapper {
+                aspect-ratio: 4 / 3;
+                min-height: 320px;
+            }
         }
     </style>
 </head>
@@ -325,10 +329,7 @@
 
                     <!-- Visor embebido de Figma -->
                     <div class="figma-frame-wrapper">
-                        <iframe id="kowar-figma-iframe"
-                                src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FlyFus37aP5TiDeDSVbqBWA%2FPrototipado-kowar%3Fnode-id%3D83-654%26t%3DSumm25vwdP9RmDWV-1"
-                                allowfullscreen>
-                        </iframe>
+                        <iframe id="kowar-figma-iframe" src="" allowfullscreen></iframe>
                     </div>
 
                     <!-- Botón para abrir en pestaña nueva -->
@@ -382,16 +383,23 @@
         const figmaIframe = document.getElementById('kowar-figma-iframe');
         const externalLink = document.getElementById('kowar-external-link');
 
+        function loadFigmaStage(rawUrl) {
+            const fittedUrl = `${rawUrl}&scaling=scale-down&content-scaling=fixed`;
+            figmaIframe.src = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(fittedUrl)}`;
+            externalLink.href = fittedUrl;
+        }
+
+        // Carga inicial automática de la primera pestaña activa con la escala ajustada
+        const initialActiveTab = document.querySelector('.ux-tab-btn.active');
+        if (initialActiveTab) {
+            loadFigmaStage(initialActiveTab.getAttribute('data-url'));
+        }
+
         uxTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                // Actualizar estado visual de la pestaña activa
                 uxTabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
-
-                // Cargar el link correspondiente en el iframe y actualizar el botón externo
-                const targetUrl = tab.getAttribute('data-url');
-                figmaIframe.src = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(targetUrl)}`;
-                externalLink.href = targetUrl;
+                loadFigmaStage(tab.getAttribute('data-url'));
             });
         });
 
