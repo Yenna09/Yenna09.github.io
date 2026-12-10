@@ -96,7 +96,7 @@
             border: 2px solid var(--border-color); 
         }
 
-        /* Secciones de Proyectos: Enfoque UX Brutalistas */
+        /* Secciones de Proyectos: Enfoque UX Brutalista */
         .project-section { 
             margin-bottom: 60px; 
             padding: 35px; 
@@ -144,7 +144,7 @@
             font-size: 1rem; 
             font-weight: 400; 
             color: inherit; 
-            margin: 0 0 30px 0; 
+            margin: 0 0 25px 0; 
         }
 
         /* Botones de acción del sistema */
@@ -173,6 +173,100 @@
         .project-section:hover .btn-link {
             border-color: var(--text-light);
         }
+
+        /* --- NUEVO: VISOR INTERACTIVO DE ETAPAS UX (FIGMA) --- */
+        .ux-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ux-tab-btn {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 3px solid var(--text-dark);
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ux-tab-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0px var(--bg-color);
+            background-color: var(--accent-yellow);
+            color: var(--bg-color);
+        }
+
+        .ux-tab-btn.active {
+            background-color: var(--accent-yellow);
+            color: var(--bg-color);
+            border-color: var(--bg-color);
+            box-shadow: 4px 4px 0px var(--bg-color);
+        }
+
+        /* Adaptación de las tabs cuando la tarjeta está en hover (fondo rosa) */
+        .project-section:hover .ux-tab-btn {
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+
+        .project-section:hover .ux-tab-btn.active,
+        .project-section:hover .ux-tab-btn:hover {
+            background-color: var(--accent-yellow);
+            color: var(--bg-color);
+            border-color: var(--bg-color);
+        }
+
+        .figma-frame-wrapper {
+            width: 100%;
+            height: 500px;
+            border: 3px solid var(--bg-color);
+            background-color: var(--bg-color);
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0px var(--border-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-section:hover .figma-frame-wrapper {
+            border-color: var(--text-light);
+            box-shadow: 6px 6px 0px var(--bg-color);
+        }
+
+        .figma-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .ux-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .stage-indicator {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar { padding: 15px 20px; }
+            h1 { font-size: 2.3rem; }
+            .project-section { padding: 22px; }
+            .figma-frame-wrapper { height: 380px; }
+        }
     </style>
 </head>
 <body>
@@ -189,6 +283,68 @@
         </header>
 
         <main>
+            <!-- PROYECTO KOWAR CON VISOR INTERACTIVO DE 5 ETAPAS -->
+            <section class="project-section" id="kowar-project">
+                <h2 class="lang-text" data-en="Kowar — UX/UI Case Study" data-es="Kowar — Caso de Estudio UX/UI">Kowar — UX/UI Case Study</h2>
+                <div class="project-tags lang-text" data-en="UX Research | Information Architecture | Wireframing | Prototyping" data-es="Investigación UX | Arquitectura de Información | Wireframes | Prototipado">UX Research | Information Architecture | Wireframing | Prototyping</div>
+                
+                <div class="project-content">
+                    <p class="lang-text" 
+                       data-en="End-to-end UX/UI design process for Kowar, covering desktop research, task and user flows, structural wireframes, and an interactive high-fidelity prototype. Switch tabs below to inspect each stage." 
+                       data-es="Proceso integral de diseño UX/UI para Kowar, abarcando investigación de escritorio, task flow, user flow, wireframes estructurales y prototipo interactivo. Seleccioná cada pestaña para explorar las etapas.">
+                       End-to-end UX/UI design process for Kowar, covering desktop research, task and user flows, structural wireframes, and an interactive high-fidelity prototype. Switch tabs below to inspect each stage.
+                    </p>
+
+                    <!-- Selector de etapas -->
+                    <div class="ux-tabs" role="tablist">
+                        <button class="ux-tab-btn active lang-text" 
+                                data-url="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=83-654&t=Summ25vwdP9RmDWV-1"
+                                data-en="01. Desktop Research" 
+                                data-es="01. Desktop Research">01. Desktop Research</button>
+
+                        <button class="ux-tab-btn lang-text" 
+                                data-url="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=84-1894&t=Summ25vwdP9RmDWV-1"
+                                data-en="02. Task Flow" 
+                                data-es="02. Task Flow">02. Task Flow</button>
+
+                        <button class="ux-tab-btn lang-text" 
+                                data-url="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=230-2409&t=Summ25vwdP9RmDWV-1"
+                                data-en="03. User Flow" 
+                                data-es="03. User Flow">03. User Flow</button>
+
+                        <button class="ux-tab-btn lang-text" 
+                                data-url="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=0-1&t=Summ25vwdP9RmDWV-1"
+                                data-en="04. Wireframes" 
+                                data-es="04. Wireframes">04. Wireframes</button>
+
+                        <button class="ux-tab-btn lang-text" 
+                                data-url="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=89-593&t=Summ25vwdP9RmDWV-1"
+                                data-en="05. Prototype" 
+                                data-es="05. Prototipo">05. Prototype</button>
+                    </div>
+
+                    <!-- Visor embebido de Figma -->
+                    <div class="figma-frame-wrapper">
+                        <iframe id="kowar-figma-iframe"
+                                src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FlyFus37aP5TiDeDSVbqBWA%2FPrototipado-kowar%3Fnode-id%3D83-654%26t%3DSumm25vwdP9RmDWV-1"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <!-- Botón para abrir en pestaña nueva -->
+                    <div class="ux-actions">
+                        <a id="kowar-external-link"
+                           href="https://www.figma.com/proto/lyFus37aP5TiDeDSVbqBWA/Prototipado-kowar?node-id=83-654&t=Summ25vwdP9RmDWV-1"
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="btn-link lang-text" 
+                           data-en="OPEN STAGE IN FIGMA ↗" 
+                           data-es="ABRIR ETAPA EN FIGMA ↗">OPEN STAGE IN FIGMA ↗</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROYECTOS EXISTENTES -->
             <section class="project-section">
                 <h2 class="lang-text" data-en="Mobile OS Simulation" data-es="Simulación de SO Móvil">Mobile OS Simulation</h2>
                 <div class="project-tags lang-text" data-en="Otome Project | UI/UX | Diegetic Interface" data-es="Proyecto Otome | UI/UX | Interfaz Diegética">Otome Project | UI/UX | Diegetic Interface</div>
@@ -221,11 +377,29 @@
             });
         });
 
-        // 2. SISTEMA DE AUDIO INTERACTIVO
+        // 2. SELECTOR INTERACTIVO DE ETAPAS DE FIGMA (KOWAR)
+        const uxTabs = document.querySelectorAll('.ux-tab-btn');
+        const figmaIframe = document.getElementById('kowar-figma-iframe');
+        const externalLink = document.getElementById('kowar-external-link');
+
+        uxTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Actualizar estado visual de la pestaña activa
+                uxTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Cargar el link correspondiente en el iframe y actualizar el botón externo
+                const targetUrl = tab.getAttribute('data-url');
+                figmaIframe.src = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(targetUrl)}`;
+                externalLink.href = targetUrl;
+            });
+        });
+
+        // 3. SISTEMA DE AUDIO INTERACTIVO
         const uiSound = new Audio('../assets/Click.mp3.ogg'); 
         uiSound.volume = 0.4; 
 
-        const clickables = document.querySelectorAll('.lang-btn, .portfolio-item, .nav-back, .email-btn, .contact-item, .btn-link, .project-section');
+        const clickables = document.querySelectorAll('.lang-btn, .portfolio-item, .nav-back, .email-btn, .contact-item, .btn-link, .project-section, .ux-tab-btn');
 
         clickables.forEach(item => {
             item.addEventListener('mousedown', () => {
